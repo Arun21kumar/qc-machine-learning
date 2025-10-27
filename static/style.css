@@ -1,0 +1,4 @@
+body { background: #f8f9fa; }
+h1 { font-weight: 700; }
+#accuracy_chart { max-width: 700px; margin: 0 auto; }
+.spinner-border { margin-right: 8px; }

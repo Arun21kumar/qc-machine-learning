@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quantum vs Classical SVM Demo</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<div class="container py-4">
+    <div class="row mb-4 align-items-center">
+        <div class="col-md-2 text-center">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/7/7a/Quantum_computing_icon.png" alt="Quantum" class="img-fluid" style="max-height:70px;">
+        </div>
+        <div class="col-md-8 text-center">
+            <h1 class="mb-2">Quantum vs Classical SVM Comparison</h1>
+            <p class="lead">Explore the power of quantum and classical machine learning on a circular dataset. Adjust parameters, run models, and visualize results interactively.</p>
+        </div>
+        <div class="col-md-2 text-center">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/3/3a/Linear_algebra_icon.png" alt="Classical" class="img-fluid" style="max-height:70px;">
+        </div>
+    </div>
+    <div class="row mb-3">
+        <div class="col-md-4">
+            <label for="samples" class="form-label">Samples</label>
+            <input type="range" class="form-range" id="samples" min="100" max="600" value="200" step="50">
+            <span id="samples_val">200</span>
+        </div>
+        <div class="col-md-4">
+            <label for="noise" class="form-label">Noise</label>
+            <input type="range" class="form-range" id="noise" min="0" max="0.3" value="0.1" step="0.01">
+            <span id="noise_val">0.10</span>
+        </div>
+        <div class="col-md-4">
+            <label for="factor" class="form-label">Inner Circle Factor</label>
+            <input type="range" class="form-range" id="factor" min="0.2" max="0.8" value="0.5" step="0.05">
+            <span id="factor_val">0.50</span>
+        </div>
+    </div>
+    <div class="row mb-4">
+        <div class="col-md-6 d-grid">
+            <button id="run_classical" class="btn btn-primary btn-lg">Run Classical SVM</button>
+        </div>
+        <div class="col-md-6 d-grid">
+            <button id="run_quantum" class="btn btn-success btn-lg">Run Quantum SVM</button>
+        </div>
+    </div>
+    <div class="row mb-4">
+        <div class="col-md-6">
+            <h4>Classical SVM Results</h4>
+            <div id="classical_results"></div>
+            <div id="classical_img_area" class="mt-3 text-center"></div>
+        </div>
+        <div class="col-md-6">
+            <h4>Quantum SVM Results</h4>
+            <div id="quantum_results"></div>
+            <div id="quantum_img_area" class="mt-3 text-center"></div>
+        </div>
+    </div>
+    <div class="row mb-4">
+        <div class="col-12">
+            <canvas id="accuracy_chart"></canvas>
+        </div>
+    </div>
+    <div class="row mb-4">
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="card-title">What is a Classical SVM?</h5>
+                    <p class="card-text">A Support Vector Machine (SVM) is a supervised learning algorithm that finds the optimal boundary to separate classes in data. Classical SVMs use kernel tricks to handle non-linear data.</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="card-title">What is a Quantum SVM?</h5>
+                    <p class="card-text">Quantum SVMs use quantum feature maps and kernels to embed data in high-dimensional Hilbert spaces, potentially capturing complex patterns classical methods may miss.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    <footer class="text-center mt-4 mb-2">
+        <small>Demo powered by Flask, scikit-learn, Qiskit, Bootstrap, and Chart.js. &copy; 2025</small>
+    </footer>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="/static/main.js"></script>
+</body>
+</html>
